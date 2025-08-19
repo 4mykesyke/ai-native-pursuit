@@ -2,7 +2,7 @@
   "name": "share-contact-react-app",
   "version": "2.0.0",
   "description": "A modern React-based Share Contact App with QR code sharing and contact management - Production Ready with Comprehensive Testing",
-  "homepage": "https://4mykesyke.github.io/ai-native-pursuit",
+  "homepage": "https://ainativeloaner.github.io/ai-native-pursuit",
   "main": "index.js",
   "scripts": {
     "start": "react-scripts start",
