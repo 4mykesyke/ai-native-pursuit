@@ -1,0 +1,938 @@
+<testsuites id="" name="" tests="150" failures="14" skipped="0" errors="0" time="42.267372">
+<testsuite name="api.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="chromium" tests="14" failures="0" skipped="0" time="0.242" errors="0">
+<testcase name="API Integration Tests › should test backend health endpoint" classname="api.spec.cjs" time="0.024">
+</testcase>
+<testcase name="API Integration Tests › should send verification code successfully" classname="api.spec.cjs" time="0.028">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email in verification request" classname="api.spec.cjs" time="0.022">
+</testcase>
+<testcase name="API Integration Tests › should handle invalid email format" classname="api.spec.cjs" time="0.027">
+</testcase>
+<testcase name="API Integration Tests › should send email successfully" classname="api.spec.cjs" time="0.022">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email data" classname="api.spec.cjs" time="0.008">
+</testcase>
+<testcase name="API Integration Tests › should handle CORS headers" classname="api.spec.cjs" time="0.011">
+</testcase>
+<testcase name="API Integration Tests › should handle multiple verification requests" classname="api.spec.cjs" time="0.023">
+</testcase>
+<testcase name="API Integration Tests › should handle concurrent requests" classname="api.spec.cjs" time="0.027">
+</testcase>
+<testcase name="API Integration Tests › should handle large email addresses" classname="api.spec.cjs" time="0.011">
+</testcase>
+<testcase name="API Integration Tests › should handle special characters in email" classname="api.spec.cjs" time="0.009">
+</testcase>
+<testcase name="API Integration Tests › should handle different HTTP methods" classname="api.spec.cjs" time="0.013">
+</testcase>
+<testcase name="API Integration Tests › should handle malformed JSON" classname="api.spec.cjs" time="0.008">
+</testcase>
+<testcase name="API Integration Tests › should handle server errors gracefully" classname="api.spec.cjs" time="0.009">
+</testcase>
+</testsuite>
+<testsuite name="app.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="chromium" tests="16" failures="2" skipped="0" time="28.419" errors="0">
+<testcase name="Share Contact App › should load the main page with all elements" classname="app.spec.cjs" time="0.96">
+</testcase>
+<testcase name="Share Contact App › should handle video link input" classname="app.spec.cjs" time="1.023">
+</testcase>
+<testcase name="Share Contact App › should handle contact information input" classname="app.spec.cjs" time="0.936">
+</testcase>
+<testcase name="Share Contact App › should handle email verification flow" classname="app.spec.cjs" time="3.004">
+</testcase>
+<testcase name="Share Contact App › should validate email format" classname="app.spec.cjs" time="0.974">
+</testcase>
+<testcase name="Share Contact App › should handle verification code input" classname="app.spec.cjs" time="0.375">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on email input" classname="app.spec.cjs" time="5.339">
+<failure message="app.spec.cjs:115:3 should handle Enter key on email input" type="FAILURE">
+<![CDATA[  [chromium] › app.spec.cjs:115:3 › Share Contact App › should handle Enter key on email input ─────
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      121 |     
+      122 |     // Should trigger the send verification process
+    > 123 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      124 |   });
+      125 |
+      126 |   test('should handle Enter key on verification code input', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:123:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on verification code input" classname="app.spec.cjs" time="5.327">
+<failure message="app.spec.cjs:126:3 should handle Enter key on verification code input" type="FAILURE">
+<![CDATA[  [chromium] › app.spec.cjs:126:3 › Share Contact App › should handle Enter key on verification code input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#verifyCodeBtn')
+    Expected string: "Verifying..."
+    Received string: "Verify"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#verifyCodeBtn')
+        9 × locator resolved to <button id="verifyCodeBtn" class="btn btn-action">…</button>
+          - unexpected value "Verify"
+
+
+      132 |     
+      133 |     // Should trigger the verification process
+    > 134 |     await expect(page.locator('#verifyCodeBtn')).toHaveText('Verifying...');
+          |                                                  ^
+      135 |   });
+      136 |
+      137 |   test('should show and hide message box', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:134:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-chromium/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should show and hide message box" classname="app.spec.cjs" time="6.339">
+</testcase>
+<testcase name="Share Contact App › should handle button states during operations" classname="app.spec.cjs" time="2.263">
+</testcase>
+<testcase name="Share Contact App › should handle form validation" classname="app.spec.cjs" time="0.338">
+</testcase>
+<testcase name="Share Contact App › should handle PWA installation button" classname="app.spec.cjs" time="0.283">
+</testcase>
+<testcase name="Share Contact App › should have proper accessibility attributes" classname="app.spec.cjs" time="0.296">
+</testcase>
+<testcase name="Share Contact App › should handle responsive design" classname="app.spec.cjs" time="0.309">
+</testcase>
+<testcase name="Share Contact App › should handle error scenarios gracefully" classname="app.spec.cjs" time="0.352">
+</testcase>
+<testcase name="Share Contact App › should maintain state during interactions" classname="app.spec.cjs" time="0.301">
+</testcase>
+</testsuite>
+<testsuite name="api.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="firefox" tests="14" failures="0" skipped="0" time="0.092" errors="0">
+<testcase name="API Integration Tests › should test backend health endpoint" classname="api.spec.cjs" time="0.015">
+</testcase>
+<testcase name="API Integration Tests › should send verification code successfully" classname="api.spec.cjs" time="0.018">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email in verification request" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle invalid email format" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should send email successfully" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email data" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should handle CORS headers" classname="api.spec.cjs" time="0.002">
+</testcase>
+<testcase name="API Integration Tests › should handle multiple verification requests" classname="api.spec.cjs" time="0.01">
+</testcase>
+<testcase name="API Integration Tests › should handle concurrent requests" classname="api.spec.cjs" time="0.013">
+</testcase>
+<testcase name="API Integration Tests › should handle large email addresses" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle special characters in email" classname="api.spec.cjs" time="0.006">
+</testcase>
+<testcase name="API Integration Tests › should handle different HTTP methods" classname="api.spec.cjs" time="0.005">
+</testcase>
+<testcase name="API Integration Tests › should handle malformed JSON" classname="api.spec.cjs" time="0.002">
+</testcase>
+<testcase name="API Integration Tests › should handle server errors gracefully" classname="api.spec.cjs" time="0.003">
+</testcase>
+</testsuite>
+<testsuite name="app.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="firefox" tests="16" failures="4" skipped="0" time="40.599" errors="0">
+<testcase name="Share Contact App › should load the main page with all elements" classname="app.spec.cjs" time="1.093">
+</testcase>
+<testcase name="Share Contact App › should handle video link input" classname="app.spec.cjs" time="1.077">
+</testcase>
+<testcase name="Share Contact App › should handle contact information input" classname="app.spec.cjs" time="1.27">
+</testcase>
+<testcase name="Share Contact App › should handle email verification flow" classname="app.spec.cjs" time="6.301">
+<failure message="app.spec.cjs:62:3 should handle email verification flow" type="FAILURE">
+<![CDATA[  [firefox] › app.spec.cjs:62:3 › Share Contact App › should handle email verification flow ────────
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      70 |     
+      71 |     // Wait for the button to show loading state
+    > 72 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+         |                                                        ^
+      73 |     
+      74 |     // Wait for the API call to complete (mock response)
+      75 |     await page.waitForTimeout(2000);
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:72:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-firefox/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should validate email format" classname="app.spec.cjs" time="0.669">
+</testcase>
+<testcase name="Share Contact App › should handle verification code input" classname="app.spec.cjs" time="0.956">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on email input" classname="app.spec.cjs" time="5.598">
+<failure message="app.spec.cjs:115:3 should handle Enter key on email input" type="FAILURE">
+<![CDATA[  [firefox] › app.spec.cjs:115:3 › Share Contact App › should handle Enter key on email input ──────
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      121 |     
+      122 |     // Should trigger the send verification process
+    > 123 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      124 |   });
+      125 |
+      126 |   test('should handle Enter key on verification code input', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:123:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on verification code input" classname="app.spec.cjs" time="5.545">
+<failure message="app.spec.cjs:126:3 should handle Enter key on verification code input" type="FAILURE">
+<![CDATA[  [firefox] › app.spec.cjs:126:3 › Share Contact App › should handle Enter key on verification code input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#verifyCodeBtn')
+    Expected string: "Verifying..."
+    Received string: "Verify"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#verifyCodeBtn')
+        9 × locator resolved to <button id="verifyCodeBtn" class="btn btn-action">…</button>
+          - unexpected value "Verify"
+
+
+      132 |     
+      133 |     // Should trigger the verification process
+    > 134 |     await expect(page.locator('#verifyCodeBtn')).toHaveText('Verifying...');
+          |                                                  ^
+      135 |   });
+      136 |
+      137 |   test('should show and hide message box', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:134:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should show and hide message box" classname="app.spec.cjs" time="6.551">
+</testcase>
+<testcase name="Share Contact App › should handle button states during operations" classname="app.spec.cjs" time="5.405">
+<failure message="app.spec.cjs:156:3 should handle button states during operations" type="FAILURE">
+<![CDATA[  [firefox] › app.spec.cjs:156:3 › Share Contact App › should handle button states during operations 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      166 |     // Button should be disabled during operation
+      167 |     await expect(page.locator('#sendVerificationBtn')).toBeDisabled();
+    > 168 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      169 |     
+      170 |     // Wait for operation to complete
+      171 |     await page.waitForTimeout(2000);
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:168:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-firefox/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle form validation" classname="app.spec.cjs" time="1.052">
+</testcase>
+<testcase name="Share Contact App › should handle PWA installation button" classname="app.spec.cjs" time="1.08">
+</testcase>
+<testcase name="Share Contact App › should have proper accessibility attributes" classname="app.spec.cjs" time="1.254">
+</testcase>
+<testcase name="Share Contact App › should handle responsive design" classname="app.spec.cjs" time="0.85">
+</testcase>
+<testcase name="Share Contact App › should handle error scenarios gracefully" classname="app.spec.cjs" time="1.203">
+</testcase>
+<testcase name="Share Contact App › should maintain state during interactions" classname="app.spec.cjs" time="0.695">
+</testcase>
+</testsuite>
+<testsuite name="api.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="webkit" tests="14" failures="0" skipped="0" time="0.224" errors="0">
+<testcase name="API Integration Tests › should test backend health endpoint" classname="api.spec.cjs" time="0.03">
+</testcase>
+<testcase name="API Integration Tests › should send verification code successfully" classname="api.spec.cjs" time="0.032">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email in verification request" classname="api.spec.cjs" time="0.03">
+</testcase>
+<testcase name="API Integration Tests › should handle invalid email format" classname="api.spec.cjs" time="0.023">
+</testcase>
+<testcase name="API Integration Tests › should send email successfully" classname="api.spec.cjs" time="0.009">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email data" classname="api.spec.cjs" time="0.009">
+</testcase>
+<testcase name="API Integration Tests › should handle CORS headers" classname="api.spec.cjs" time="0.005">
+</testcase>
+<testcase name="API Integration Tests › should handle multiple verification requests" classname="api.spec.cjs" time="0.022">
+</testcase>
+<testcase name="API Integration Tests › should handle concurrent requests" classname="api.spec.cjs" time="0.029">
+</testcase>
+<testcase name="API Integration Tests › should handle large email addresses" classname="api.spec.cjs" time="0.006">
+</testcase>
+<testcase name="API Integration Tests › should handle special characters in email" classname="api.spec.cjs" time="0.009">
+</testcase>
+<testcase name="API Integration Tests › should handle different HTTP methods" classname="api.spec.cjs" time="0.011">
+</testcase>
+<testcase name="API Integration Tests › should handle malformed JSON" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle server errors gracefully" classname="api.spec.cjs" time="0.005">
+</testcase>
+</testsuite>
+<testsuite name="app.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="webkit" tests="16" failures="3" skipped="0" time="36.193" errors="0">
+<testcase name="Share Contact App › should load the main page with all elements" classname="app.spec.cjs" time="1.73">
+</testcase>
+<testcase name="Share Contact App › should handle video link input" classname="app.spec.cjs" time="1.826">
+</testcase>
+<testcase name="Share Contact App › should handle contact information input" classname="app.spec.cjs" time="1.881">
+</testcase>
+<testcase name="Share Contact App › should handle email verification flow" classname="app.spec.cjs" time="6.644">
+<failure message="app.spec.cjs:62:3 should handle email verification flow" type="FAILURE">
+<![CDATA[  [webkit] › app.spec.cjs:62:3 › Share Contact App › should handle email verification flow ─────────
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      70 |     
+      71 |     // Wait for the button to show loading state
+    > 72 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+         |                                                        ^
+      73 |     
+      74 |     // Wait for the API call to complete (mock response)
+      75 |     await page.waitForTimeout(2000);
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:72:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-email-verification-flow-webkit/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-webkit/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-email-verification-flow-webkit/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should validate email format" classname="app.spec.cjs" time="1.806">
+</testcase>
+<testcase name="Share Contact App › should handle verification code input" classname="app.spec.cjs" time="0.841">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on email input" classname="app.spec.cjs" time="0.673">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on verification code input" classname="app.spec.cjs" time="5.738">
+<failure message="app.spec.cjs:126:3 should handle Enter key on verification code input" type="FAILURE">
+<![CDATA[  [webkit] › app.spec.cjs:126:3 › Share Contact App › should handle Enter key on verification code input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#verifyCodeBtn')
+    Expected string: "Verifying..."
+    Received string: "Verify"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#verifyCodeBtn')
+        9 × locator resolved to <button id="verifyCodeBtn" class="btn btn-action">…</button>
+          - unexpected value "Verify"
+
+
+      132 |     
+      133 |     // Should trigger the verification process
+    > 134 |     await expect(page.locator('#verifyCodeBtn')).toHaveText('Verifying...');
+          |                                                  ^
+      135 |   });
+      136 |
+      137 |   test('should show and hide message box', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:134:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-webkit/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should show and hide message box" classname="app.spec.cjs" time="6.753">
+</testcase>
+<testcase name="Share Contact App › should handle button states during operations" classname="app.spec.cjs" time="5.518">
+<failure message="app.spec.cjs:156:3 should handle button states during operations" type="FAILURE">
+<![CDATA[  [webkit] › app.spec.cjs:156:3 › Share Contact App › should handle button states during operations 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      166 |     // Button should be disabled during operation
+      167 |     await expect(page.locator('#sendVerificationBtn')).toBeDisabled();
+    > 168 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      169 |     
+      170 |     // Wait for operation to complete
+      171 |     await page.waitForTimeout(2000);
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:168:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-webkit/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle form validation" classname="app.spec.cjs" time="0.514">
+</testcase>
+<testcase name="Share Contact App › should handle PWA installation button" classname="app.spec.cjs" time="0.398">
+</testcase>
+<testcase name="Share Contact App › should have proper accessibility attributes" classname="app.spec.cjs" time="0.397">
+</testcase>
+<testcase name="Share Contact App › should handle responsive design" classname="app.spec.cjs" time="0.462">
+</testcase>
+<testcase name="Share Contact App › should handle error scenarios gracefully" classname="app.spec.cjs" time="0.479">
+</testcase>
+<testcase name="Share Contact App › should maintain state during interactions" classname="app.spec.cjs" time="0.533">
+</testcase>
+</testsuite>
+<testsuite name="api.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="Mobile Chrome" tests="14" failures="0" skipped="0" time="0.082" errors="0">
+<testcase name="API Integration Tests › should test backend health endpoint" classname="api.spec.cjs" time="0.019">
+</testcase>
+<testcase name="API Integration Tests › should send verification code successfully" classname="api.spec.cjs" time="0.006">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email in verification request" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should handle invalid email format" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should send email successfully" classname="api.spec.cjs" time="0.006">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email data" classname="api.spec.cjs" time="0.002">
+</testcase>
+<testcase name="API Integration Tests › should handle CORS headers" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle multiple verification requests" classname="api.spec.cjs" time="0.01">
+</testcase>
+<testcase name="API Integration Tests › should handle concurrent requests" classname="api.spec.cjs" time="0.01">
+</testcase>
+<testcase name="API Integration Tests › should handle large email addresses" classname="api.spec.cjs" time="0.002">
+</testcase>
+<testcase name="API Integration Tests › should handle special characters in email" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should handle different HTTP methods" classname="api.spec.cjs" time="0.008">
+</testcase>
+<testcase name="API Integration Tests › should handle malformed JSON" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle server errors gracefully" classname="api.spec.cjs" time="0.002">
+</testcase>
+</testsuite>
+<testsuite name="app.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="Mobile Chrome" tests="16" failures="2" skipped="0" time="25.692" errors="0">
+<testcase name="Share Contact App › should load the main page with all elements" classname="app.spec.cjs" time="0.445">
+</testcase>
+<testcase name="Share Contact App › should handle video link input" classname="app.spec.cjs" time="0.317">
+</testcase>
+<testcase name="Share Contact App › should handle contact information input" classname="app.spec.cjs" time="0.342">
+</testcase>
+<testcase name="Share Contact App › should handle email verification flow" classname="app.spec.cjs" time="2.351">
+</testcase>
+<testcase name="Share Contact App › should validate email format" classname="app.spec.cjs" time="0.33">
+</testcase>
+<testcase name="Share Contact App › should handle verification code input" classname="app.spec.cjs" time="0.354">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on email input" classname="app.spec.cjs" time="5.305">
+<failure message="app.spec.cjs:115:3 should handle Enter key on email input" type="FAILURE">
+<![CDATA[  [Mobile Chrome] › app.spec.cjs:115:3 › Share Contact App › should handle Enter key on email input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      121 |     
+      122 |     // Should trigger the send verification process
+    > 123 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      124 |   });
+      125 |
+      126 |   test('should handle Enter key on verification code input', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:123:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Chrome/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on verification code input" classname="app.spec.cjs" time="5.374">
+<failure message="app.spec.cjs:126:3 should handle Enter key on verification code input" type="FAILURE">
+<![CDATA[  [Mobile Chrome] › app.spec.cjs:126:3 › Share Contact App › should handle Enter key on verification code input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#verifyCodeBtn')
+    Expected string: "Verifying..."
+    Received string: "Verify"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#verifyCodeBtn')
+        9 × locator resolved to <button id="verifyCodeBtn" class="btn btn-action">…</button>
+          - unexpected value "Verify"
+
+
+      132 |     
+      133 |     // Should trigger the verification process
+    > 134 |     await expect(page.locator('#verifyCodeBtn')).toHaveText('Verifying...');
+          |                                                  ^
+      135 |   });
+      136 |
+      137 |   test('should show and hide message box', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:134:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Chrome/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should show and hide message box" classname="app.spec.cjs" time="6.354">
+</testcase>
+<testcase name="Share Contact App › should handle button states during operations" classname="app.spec.cjs" time="2.376">
+</testcase>
+<testcase name="Share Contact App › should handle form validation" classname="app.spec.cjs" time="0.338">
+</testcase>
+<testcase name="Share Contact App › should handle PWA installation button" classname="app.spec.cjs" time="0.255">
+</testcase>
+<testcase name="Share Contact App › should have proper accessibility attributes" classname="app.spec.cjs" time="0.275">
+</testcase>
+<testcase name="Share Contact App › should handle responsive design" classname="app.spec.cjs" time="0.547">
+</testcase>
+<testcase name="Share Contact App › should handle error scenarios gracefully" classname="app.spec.cjs" time="0.4">
+</testcase>
+<testcase name="Share Contact App › should maintain state during interactions" classname="app.spec.cjs" time="0.329">
+</testcase>
+</testsuite>
+<testsuite name="api.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="Mobile Safari" tests="14" failures="0" skipped="0" time="0.095" errors="0">
+<testcase name="API Integration Tests › should test backend health endpoint" classname="api.spec.cjs" time="0.015">
+</testcase>
+<testcase name="API Integration Tests › should send verification code successfully" classname="api.spec.cjs" time="0.018">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email in verification request" classname="api.spec.cjs" time="0.007">
+</testcase>
+<testcase name="API Integration Tests › should handle invalid email format" classname="api.spec.cjs" time="0.005">
+</testcase>
+<testcase name="API Integration Tests › should send email successfully" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle missing email data" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle CORS headers" classname="api.spec.cjs" time="0.002">
+</testcase>
+<testcase name="API Integration Tests › should handle multiple verification requests" classname="api.spec.cjs" time="0.009">
+</testcase>
+<testcase name="API Integration Tests › should handle concurrent requests" classname="api.spec.cjs" time="0.01">
+</testcase>
+<testcase name="API Integration Tests › should handle large email addresses" classname="api.spec.cjs" time="0.007">
+</testcase>
+<testcase name="API Integration Tests › should handle special characters in email" classname="api.spec.cjs" time="0.004">
+</testcase>
+<testcase name="API Integration Tests › should handle different HTTP methods" classname="api.spec.cjs" time="0.005">
+</testcase>
+<testcase name="API Integration Tests › should handle malformed JSON" classname="api.spec.cjs" time="0.003">
+</testcase>
+<testcase name="API Integration Tests › should handle server errors gracefully" classname="api.spec.cjs" time="0.002">
+</testcase>
+</testsuite>
+<testsuite name="app.spec.cjs" timestamp="2025-07-30T00:21:49.420Z" hostname="Mobile Safari" tests="16" failures="3" skipped="0" time="31.008" errors="0">
+<testcase name="Share Contact App › should load the main page with all elements" classname="app.spec.cjs" time="0.525">
+</testcase>
+<testcase name="Share Contact App › should handle video link input" classname="app.spec.cjs" time="0.611">
+</testcase>
+<testcase name="Share Contact App › should handle contact information input" classname="app.spec.cjs" time="0.426">
+</testcase>
+<testcase name="Share Contact App › should handle email verification flow" classname="app.spec.cjs" time="2.452">
+</testcase>
+<testcase name="Share Contact App › should validate email format" classname="app.spec.cjs" time="0.409">
+</testcase>
+<testcase name="Share Contact App › should handle verification code input" classname="app.spec.cjs" time="0.628">
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on email input" classname="app.spec.cjs" time="5.395">
+<failure message="app.spec.cjs:115:3 should handle Enter key on email input" type="FAILURE">
+<![CDATA[  [Mobile Safari] › app.spec.cjs:115:3 › Share Contact App › should handle Enter key on email input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      121 |     
+      122 |     // Should trigger the send verification process
+    > 123 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      124 |   });
+      125 |
+      126 |   test('should handle Enter key on verification code input', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:123:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-should-handle-Enter-key-on-email-input-Mobile-Safari/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle Enter key on verification code input" classname="app.spec.cjs" time="5.598">
+<failure message="app.spec.cjs:126:3 should handle Enter key on verification code input" type="FAILURE">
+<![CDATA[  [Mobile Safari] › app.spec.cjs:126:3 › Share Contact App › should handle Enter key on verification code input 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#verifyCodeBtn')
+    Expected string: "Verifying..."
+    Received string: "Verify"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#verifyCodeBtn')
+        9 × locator resolved to <button id="verifyCodeBtn" class="btn btn-action">…</button>
+          - unexpected value "Verify"
+
+
+      132 |     
+      133 |     // Should trigger the verification process
+    > 134 |     await expect(page.locator('#verifyCodeBtn')).toHaveText('Verifying...');
+          |                                                  ^
+      135 |   });
+      136 |
+      137 |   test('should show and hide message box', async ({ page }) => {
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:134:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-41c9d--on-verification-code-input-Mobile-Safari/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should show and hide message box" classname="app.spec.cjs" time="6.472">
+</testcase>
+<testcase name="Share Contact App › should handle button states during operations" classname="app.spec.cjs" time="5.653">
+<failure message="app.spec.cjs:156:3 should handle button states during operations" type="FAILURE">
+<![CDATA[  [Mobile Safari] › app.spec.cjs:156:3 › Share Contact App › should handle button states during operations 
+
+    Error: Timed out 5000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: locator('#sendVerificationBtn')
+    Expected string: "Sending..."
+    Received string: "Send Code"
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#sendVerificationBtn')
+        9 × locator resolved to <button class="btn btn-action" id="sendVerificationBtn">…</button>
+          - unexpected value "Send Code"
+
+
+      166 |     // Button should be disabled during operation
+      167 |     await expect(page.locator('#sendVerificationBtn')).toBeDisabled();
+    > 168 |     await expect(page.locator('#sendVerificationBtn')).toHaveText('Sending...');
+          |                                                        ^
+      169 |     
+      170 |     // Wait for operation to complete
+      171 |     await page.waitForTimeout(2000);
+        at /Users/ainativeloaner/ai-native-pursuit/share-contact-backend/e2e/app.spec.cjs:168:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/test-failed-1.png]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/video.webm]]
+
+[[ATTACHMENT|app-Share-Contact-App-shou-93bd8-on-states-during-operations-Mobile-Safari/error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Share Contact App › should handle form validation" classname="app.spec.cjs" time="0.511">
+</testcase>
+<testcase name="Share Contact App › should handle PWA installation button" classname="app.spec.cjs" time="0.411">
+</testcase>
+<testcase name="Share Contact App › should have proper accessibility attributes" classname="app.spec.cjs" time="0.376">
+</testcase>
+<testcase name="Share Contact App › should handle responsive design" classname="app.spec.cjs" time="0.571">
+</testcase>
+<testcase name="Share Contact App › should handle error scenarios gracefully" classname="app.spec.cjs" time="0.467">
+</testcase>
+<testcase name="Share Contact App › should maintain state during interactions" classname="app.spec.cjs" time="0.503">
+</testcase>
+</testsuite>
+</testsuites>

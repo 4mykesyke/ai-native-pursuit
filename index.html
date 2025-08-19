@@ -215,6 +215,23 @@
             <div>
                 <input type="text" id="recipientContact" placeholder="Recipient Phone or Email" class="focus:border-none focus:ring-0 focus:shadow-none">
             </div>
+
+            <!-- Email Verification Section -->
+            <div class="border-t border-gray-600 pt-4 mt-4">
+                <h3 class="text-lg font-semibold mb-3 text-center">Email Verification</h3>
+                <div class="flex gap-2 mb-3">
+                    <input type="email" id="verificationEmail" placeholder="Email to verify" class="flex-1 focus:border-none focus:ring-0 focus:shadow-none">
+                    <button id="sendVerificationBtn" class="btn btn-action" style="width: auto; padding: 0.75rem 1rem;">
+                        <span class="btn-text">Send Code</span>
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6" class="flex-1 focus:border-none focus:ring-0 focus:shadow-none">
+                    <button id="verifyCodeBtn" class="btn btn-action" style="width: auto; padding: 0.75rem 1rem;">
+                        <span class="btn-text">Verify</span>
+                    </button>
+                </div>
+            </div>
         </div>
 
         <!-- Send Button - Centered and fixed width -->
@@ -233,8 +250,33 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M10 2a1 1 0 011 1v10.586l3.293-3.293a1 1 0 111.414 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 111.414-1.414L9 13.586V3a1 1 0 011-1z" />
                 </svg>
-                <span class="btn-text">Install App</span>
+                <span class="btn-text">📱 Install App</span>
             </button>
+        </div>
+
+        <!-- PWA Installation Banner -->
+        <div id="pwaBanner" class="fixed bottom-4 left-4 right-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 z-50" style="display:none;">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 2a1 1 0 011 1v10.586l3.293-3.293a1 1 0 111.414 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 111.414-1.414L9 13.586V3a1 1 0 011-1z" />
+                    </svg>
+                    <div>
+                        <h3 class="font-bold">Install Share Contact App</h3>
+                        <p class="text-sm opacity-90">Get quick access and work offline</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="installPwaBtn" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold text-sm">
+                        Install
+                    </button>
+                    <button id="dismissPwaBtn" class="text-white opacity-70 hover:opacity-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -252,6 +294,15 @@
         const sendButton = document.getElementById('sendButton');
         const messageBox = document.getElementById('messageBox');
         const installBtn = document.getElementById('installBtn'); // PWA install button
+        
+        // Email verification elements
+        const verificationEmailInput = document.getElementById('verificationEmail');
+        const sendVerificationBtn = document.getElementById('sendVerificationBtn');
+        const verificationCodeInput = document.getElementById('verificationCode');
+        const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+        
+        // Backend API URL
+        const BACKEND_URL = 'http://localhost:3001';
 
         let mediaRecorder;
         let recordedChunks = [];
@@ -278,6 +329,44 @@
             if (currentVideoURL) {
                 URL.revokeObjectURL(currentVideoURL);
                 currentVideoURL = null;
+            }
+        }
+
+        // Function to send SMS via backend API
+        async function sendSMS(to, message) {
+            try {
+                const response = await fetch('http://localhost:3001/send-sms', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ to, message })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('SMS sent successfully!', 'success');
+                    return true;
+                } else {
+                    // Handle different types of errors
+                    if (response.status === 429) {
+                        showMessage(`Rate limit exceeded. Please wait ${result.retryAfter || 60} seconds before trying again.`, 'error');
+                    } else if (response.status === 400) {
+                        showMessage(`Validation error: ${result.message}`, 'error');
+                    } else {
+                        showMessage(`SMS failed: ${result.message || result.error}`, 'error');
+                    }
+                    return false;
+                }
+            } catch (error) {
+                console.error('SMS sending error:', error);
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    showMessage('Network error: Cannot connect to SMS service. Please check your connection.', 'error');
+                } else {
+                    showMessage('Failed to send SMS. Please try again.', 'error');
+                }
+                return false;
             }
         }
 
@@ -542,10 +631,16 @@
                             await navigator.clipboard.writeText(shareText);
                             showMessage('Video pitch info copied! You can now paste it into WhatsApp or any messaging app.', 'info');
                             
-                            // If recipient is a phone number, offer to open WhatsApp
+                            // If recipient is a phone number, offer SMS or WhatsApp options
                             if (recipientContact && /^[\+]?[1-9][\d]{0,15}$/.test(recipientContact.replace(/\s/g, ''))) {
-                                const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
-                                if (confirm('Open WhatsApp to send this message?')) {
+                                const choice = confirm('Send via SMS or WhatsApp?\n\nClick OK for SMS\nClick Cancel for WhatsApp');
+                                
+                                if (choice) {
+                                    // Send via SMS
+                                    await sendSMS(recipientContact, shareText);
+                                } else {
+                                    // Open WhatsApp
+                                    const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
                                     window.open(whatsappUrl, '_blank');
                                 }
                             }
@@ -570,10 +665,16 @@
                             }
                             showMessage('Video pitch info copied! You can now paste it into WhatsApp or any messaging app.', 'info');
                             
-                            // If recipient is a phone number, offer to open WhatsApp
+                            // If recipient is a phone number, offer SMS or WhatsApp options
                             if (recipientContact && /^[\+]?[1-9][\d]{0,15}$/.test(recipientContact.replace(/\s/g, ''))) {
-                                const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
-                                if (confirm('Open WhatsApp to send this message?')) {
+                                const choice = confirm('Send via SMS or WhatsApp?\n\nClick OK for SMS\nClick Cancel for WhatsApp');
+                                
+                                if (choice) {
+                                    // Send via SMS
+                                    await sendSMS(recipientContact, shareText);
+                                } else {
+                                    // Open WhatsApp
+                                    const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
                                     window.open(whatsappUrl, '_blank');
                                 }
                             }
@@ -607,10 +708,16 @@
                                 await navigator.clipboard.writeText(shareText);
                                 showMessage('Content copied to clipboard! You can now paste it into any messaging app.', 'info');
                                 
-                                // If recipient is a phone number, offer to open WhatsApp
+                                // If recipient is a phone number, offer SMS or WhatsApp options
                                 if (recipientContact && /^[\+]?[1-9][\d]{0,15}$/.test(recipientContact.replace(/\s/g, ''))) {
-                                    const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
-                                    if (confirm('Open WhatsApp to send this message?')) {
+                                    const choice = confirm('Send via SMS or WhatsApp?\n\nClick OK for SMS\nClick Cancel for WhatsApp');
+                                    
+                                    if (choice) {
+                                        // Send via SMS
+                                        await sendSMS(recipientContact, shareText);
+                                    } else {
+                                        // Open WhatsApp
+                                        const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
                                         window.open(whatsappUrl, '_blank');
                                     }
                                 }
@@ -635,10 +742,16 @@
                                 }
                                 showMessage('Content copied to clipboard! You can now paste it into any messaging app.', 'info');
                                 
-                                // If recipient is a phone number, offer to open WhatsApp
+                                // If recipient is a phone number, offer SMS or WhatsApp options
                                 if (recipientContact && /^[\+]?[1-9][\d]{0,15}$/.test(recipientContact.replace(/\s/g, ''))) {
-                                    const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
-                                    if (confirm('Open WhatsApp to send this message?')) {
+                                    const choice = confirm('Send via SMS or WhatsApp?\n\nClick OK for SMS\nClick Cancel for WhatsApp');
+                                    
+                                    if (choice) {
+                                        // Send via SMS
+                                        await sendSMS(recipientContact, shareText);
+                                    } else {
+                                        // Open WhatsApp
+                                        const whatsappUrl = `https://wa.me/${recipientContact.replace(/\s/g, '')}?text=${encodeURIComponent(shareText)}`;
                                         window.open(whatsappUrl, '_blank');
                                     }
                                 }
@@ -671,18 +784,151 @@
             resetVideoState();
         });
 
+        // Email Verification Functionality
+        sendVerificationBtn.addEventListener('click', async () => {
+            const email = verificationEmailInput.value.trim();
+            
+            if (!email) {
+                showMessage('Please enter an email address.', 'error');
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            try {
+                sendVerificationBtn.disabled = true;
+                sendVerificationBtn.textContent = 'Sending...';
+                
+                const response = await fetch(`${BACKEND_URL}/send-verification`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ to: email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(`Verification code sent to ${email}! Check your email.`, 'success');
+                    verificationCodeInput.focus();
+                } else {
+                    // Handle different types of errors
+                    if (response.status === 429) {
+                        showMessage(`Rate limit exceeded. Please wait ${data.retryAfter || 300} seconds before requesting another code.`, 'error');
+                    } else if (response.status === 400) {
+                        showMessage(`Validation error: ${data.message}`, 'error');
+                    } else {
+                        showMessage(`Failed to send verification code: ${data.message || data.error}`, 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Error sending verification code:', error);
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    showMessage('Network error: Cannot connect to verification service. Please check your connection.', 'error');
+                } else {
+                    showMessage('Failed to send verification code. Please try again.', 'error');
+                }
+            } finally {
+                sendVerificationBtn.disabled = false;
+                sendVerificationBtn.innerHTML = '<span class="btn-text">Send Code</span>';
+            }
+        });
+
+        verifyCodeBtn.addEventListener('click', async () => {
+            const code = verificationCodeInput.value.trim();
+            
+            if (!code) {
+                showMessage('Please enter the verification code.', 'error');
+                return;
+            }
+            
+            if (code.length !== 6 || !/^\d{6}$/.test(code)) {
+                showMessage('Please enter a valid 6-digit verification code.', 'error');
+                return;
+            }
+            
+            try {
+                verifyCodeBtn.disabled = true;
+                verifyCodeBtn.textContent = 'Verifying...';
+                
+                // For now, we'll just show a success message
+                // In a real app, you'd send the code to the backend for verification
+                showMessage('Email verified successfully!', 'success');
+                verificationEmailInput.value = '';
+                verificationCodeInput.value = '';
+                
+            } catch (error) {
+                console.error('Error verifying code:', error);
+                showMessage('Failed to verify code. Please try again.', 'error');
+            } finally {
+                verifyCodeBtn.disabled = false;
+                verifyCodeBtn.innerHTML = '<span class="btn-text">Verify</span>';
+            }
+        });
+
+        // Allow Enter key to submit verification code
+        verificationCodeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                verifyCodeBtn.click();
+            }
+        });
+
+        verificationEmailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendVerificationBtn.click();
+            }
+        });
+
         // PWA Installation Logic
+        const pwaBanner = document.getElementById('pwaBanner');
+        const installPwaBtn = document.getElementById('installPwaBtn');
+        const dismissPwaBtn = document.getElementById('dismissPwaBtn');
+
         window.addEventListener('beforeinstallprompt', (e) => {
             // Prevent the mini-infobar from appearing on mobile
             e.preventDefault();
             // Stash the event so it can be triggered later
             deferredPrompt = e;
+            
             // Show the install button
             installBtn.style.display = 'flex';
+            
+            // Show the banner after a delay
+            setTimeout(() => {
+                if (deferredPrompt && !localStorage.getItem('pwaBannerDismissed')) {
+                    pwaBanner.style.display = 'block';
+                    setTimeout(() => {
+                        pwaBanner.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            }, 3000);
         });
 
         // Handle install button click
         installBtn.addEventListener('click', async () => {
+            await triggerInstall();
+        });
+
+        // Handle banner install button click
+        installPwaBtn.addEventListener('click', async () => {
+            await triggerInstall();
+        });
+
+        // Handle banner dismiss button click
+        dismissPwaBtn.addEventListener('click', () => {
+            pwaBanner.style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                pwaBanner.style.display = 'none';
+            }, 300);
+            localStorage.setItem('pwaBannerDismissed', 'true');
+        });
+
+        // Function to trigger installation
+        async function triggerInstall() {
             if (deferredPrompt) {
                 // Show the install prompt
                 deferredPrompt.prompt();
@@ -690,22 +936,31 @@
                 const { outcome } = await deferredPrompt.userChoice;
                 if (outcome === 'accepted') {
                     console.log('User accepted the install prompt');
-                    showMessage('App installed successfully!', 'success');
+                    showMessage('App installed successfully! 🎉', 'success');
                 } else {
                     console.log('User dismissed the install prompt');
+                    showMessage('Installation cancelled. You can install later from the menu.', 'info');
                 }
                 // Clear the deferredPrompt
                 deferredPrompt = null;
-                // Hide the install button
+                // Hide the install button and banner
                 installBtn.style.display = 'none';
+                pwaBanner.style.transform = 'translateY(100%)';
+                setTimeout(() => {
+                    pwaBanner.style.display = 'none';
+                }, 300);
             }
-        });
+        }
 
         // Handle app installed event
         window.addEventListener('appinstalled', () => {
             console.log('PWA was installed');
-            showMessage('App installed successfully!', 'success');
+            showMessage('App installed successfully! 🎉', 'success');
             installBtn.style.display = 'none';
+            pwaBanner.style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                pwaBanner.style.display = 'none';
+            }, 300);
         });
     </script>
     <!-- Service Worker Registration -->

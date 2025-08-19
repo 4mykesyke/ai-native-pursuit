@@ -1,0 +1,28 @@
+
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="simpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="96" cy="96" r="90" fill="url(#simpleGradient)"/>
+  
+  <!-- Contact card -->
+  <rect x="45" y="52" width="102" height="88" rx="12" fill="white" opacity="0.95"/>
+  
+  <!-- Profile icon -->
+  <circle cx="70" cy="75" r="12" fill="#667eea"/>
+  <text x="70" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">👤</text>
+  
+  <!-- Lines -->
+  <rect x="90" y="70" width="45" height="4" rx="2" fill="#374151"/>
+  <rect x="90" y="80" width="35" height="3" rx="1.5" fill="#6b7280"/>
+  <rect x="90" y="88" width="30" height="3" rx="1.5" fill="#6b7280"/>
+  
+  <!-- Share button -->
+  <rect x="60" y="105" width="72" height="24" rx="12" fill="#10b981"/>
+  <text x="96" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white">SHARE</text>
+</svg>

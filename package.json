@@ -1,0 +1,105 @@
+{
+  "name": "share-contact-react-app",
+  "version": "2.0.0",
+  "description": "A modern React-based Share Contact App with QR code sharing and contact management - Production Ready with Comprehensive Testing",
+  "homepage": "https://ainativeloaner.github.io/ai-native-pursuit",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "dev": "react-scripts start",
+    "build-pwa": "react-scripts build && npm run copy-pwa-files",
+    "copy-pwa-files": "cp public/manifest.json build/ && cp public/service-worker.js build/ && cp -r public/icons build/",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:report": "playwright show-report",
+    "test:e2e:smoke": "playwright test tests/smoke.spec.js",
+    "test:unit": "react-scripts test --watchAll=false --coverage",
+    "test:unit:watch": "react-scripts test --watch",
+    "test:unit:coverage": "react-scripts test --watchAll=false --coverage --coverageReporters=text --coverageReporters=lcov --coverageReporters=html",
+    "test:integration": "jest tests/integration-simple.test.js --testEnvironment=node",
+    "test:integration:full": "jest tests/integration.test.js --testEnvironment=node",
+    "test:integration:coverage": "jest tests/integration-simple.test.js --testEnvironment=node --coverage",
+    "test:all": "npm run test:unit && npm run test:e2e:smoke && npm run test:integration",
+    "lint": "eslint src/**/*.{js,jsx}",
+    "lint:fix": "eslint src/**/*.{js,jsx} --fix",
+    "format": "prettier --write src/**/*.{js,jsx,css,md}",
+    "analyze": "npm run build && npx webpack-bundle-analyzer build/static/js/*.js",
+    "predeploy": "npm run build-pwa",
+    "deploy": "gh-pages -d build"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "qrcode.react": "^3.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-qr-code": "^2.0.12",
+    "react-router-dom": "^6.22.1",
+    "react-scripts": "^5.0.1",
+    "tailwindcss": "^3.4.1",
+    "web-vitals": "^3.5.2"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-react": "^7.27.1",
+    "@playwright/test": "^1.42.1",
+    "@testing-library/jest-dom": "^6.6.4",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "babel-jest": "^30.0.5",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.34.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "gh-pages": "^6.3.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.7.0",
+    "netlify-cli": "^23.0.0",
+    "playwright": "^1.42.1",
+    "prettier": "^3.2.5",
+    "supertest": "^7.1.4",
+    "typescript": "^4.9.5",
+    "webpack-bundle-analyzer": "^4.10.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "keywords": [
+    "react",
+    "contact-sharing",
+    "qr-code",
+    "pwa",
+    "progressive-web-app",
+    "contact-management",
+    "e2e-testing",
+    "playwright",
+    "jest",
+    "tailwindcss"
+  ],
+  "author": "Share Contact App Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/share-contact-app.git"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

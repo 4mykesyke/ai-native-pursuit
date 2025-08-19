@@ -186,6 +186,7 @@ def check_claim(user_claim: str) -> dict:
     
     best_match = None
     max_matches = 0
+    min_keywords_required = 2  # Require at least 2 keywords to match for a valid fact check
 
     # Iterate through the predefined fact-check data to find the best match
     for fact in fact_checker_data:
@@ -195,18 +196,17 @@ def check_claim(user_claim: str) -> dict:
             if keyword in processed_claim:
                 current_matches += 1
         
-        # If this fact has more matches than the current best, update it
-        if current_matches > max_matches:
+        # Only consider it a match if we have at least 2 keywords matching
+        # This prevents single keyword matches from giving false positives
+        if current_matches >= min_keywords_required and current_matches > max_matches:
             max_matches = current_matches
             best_match = fact
-        # Optional: If multiple facts have the same max_matches, you might add
-        # a tie-breaking rule here (e.g., higher confidence, or first encountered)
 
-    # If a match was found (at least one keyword matched)
-    if best_match and max_matches > 0:
+    # If a match was found with sufficient keywords
+    if best_match and max_matches >= min_keywords_required:
         return best_match
     
-    # If no specific fact is matched based on any keyword, return the default uncertain response
+    # If no specific fact is matched with sufficient keywords, return the default uncertain response
     return default_response
 
 def search_fact_checker(query):

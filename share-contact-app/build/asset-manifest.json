@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ai-native-pursuit/static/css/main.b3dce7fc.css",
+    "main.js": "/ai-native-pursuit/static/js/main.21b072d5.js",
+    "index.html": "/ai-native-pursuit/index.html",
+    "main.b3dce7fc.css.map": "/ai-native-pursuit/static/css/main.b3dce7fc.css.map",
+    "main.21b072d5.js.map": "/ai-native-pursuit/static/js/main.21b072d5.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b3dce7fc.css",
+    "static/js/main.21b072d5.js"
+  ]
+}
