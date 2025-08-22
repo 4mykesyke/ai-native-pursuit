@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/ai-native-pursuit/static/css/main.b3dce7fc.css",
-    "main.js": "/ai-native-pursuit/static/js/main.21b072d5.js",
+    "main.css": "/ai-native-pursuit/static/css/main.06ca0b52.css",
+    "main.js": "/ai-native-pursuit/static/js/main.fb2e0546.js",
     "index.html": "/ai-native-pursuit/index.html",
-    "main.b3dce7fc.css.map": "/ai-native-pursuit/static/css/main.b3dce7fc.css.map",
-    "main.21b072d5.js.map": "/ai-native-pursuit/static/js/main.21b072d5.js.map"
+    "main.06ca0b52.css.map": "/ai-native-pursuit/static/css/main.06ca0b52.css.map",
+    "main.fb2e0546.js.map": "/ai-native-pursuit/static/js/main.fb2e0546.js.map"
   },
   "entrypoints": [
-    "static/css/main.b3dce7fc.css",
-    "static/js/main.21b072d5.js"
+    "static/css/main.06ca0b52.css",
+    "static/js/main.fb2e0546.js"
   ]
 }

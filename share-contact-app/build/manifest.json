@@ -1,7 +1,7 @@
 {
   "short_name": "Share Contact",
-  "name": "Share Contact App",
-  "description": "Modern contact sharing with QR codes and digital profiles",
+  "name": "Share Contact App - Video & QR Sharing",
+  "description": "Modern contact sharing with video introductions, QR codes, NFC sharing, and digital profiles. Record and share professional video introductions with your contact information.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -9,19 +9,41 @@
       "type": "image/x-icon"
     },
     {
-      "src": "logo192.png",
+      "src": "icons/icon-192x192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
-      "src": "logo512.png",
+      "src": "icons/icon-512x512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
   "theme_color": "#667eea",
   "background_color": "#ffffff",
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["business", "productivity", "social"],
+  "lang": "en",
+  "dir": "ltr",
+  "features": [
+    "Cross Platform",
+    "Video Recording",
+    "QR Code Generation",
+    "NFC Sharing",
+    "Contact Management",
+    "Offline Support"
+  ],
+  "screenshots": [
+    {
+      "src": "icons/app-screenshot.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
 } 

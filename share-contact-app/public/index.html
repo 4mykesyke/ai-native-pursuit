@@ -3,22 +3,86 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#667eea" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Share Contact" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="msapplication-TileColor" content="#667eea" />
+    <meta name="msapplication-tap-highlight" content="no" />
     <meta
       name="description"
-      content="Share Contact App - Modern contact sharing with QR codes and digital profiles"
+      content="Share Contact App - Modern contact sharing with video introductions, QR codes, NFC sharing, and digital profiles. Record and share professional video introductions with your contact information."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <meta name="keywords" content="contact sharing, video introduction, QR code, NFC, digital business card, professional networking" />
+    <meta name="author" content="Share Contact App" />
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="%PUBLIC_URL%/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="%PUBLIC_URL%/icons/icon-192x192.png" />
+    
+    <!-- Manifest -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Share Contact App</title>
+    
+    <!-- Video Recording Support -->
+    <meta name="camera" content="user" />
+    <meta name="microphone" content="user" />
+    
+    <title>Share Contact App - Video & QR Sharing</title>
+    
+    <!-- PWA Installation Prompt -->
+    <style>
+      .pwa-install-prompt {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #667eea;
+        color: white;
+        padding: 16px 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        z-index: 1000;
+        display: none;
+        animation: slideUp 0.3s ease-out;
+      }
+      
+      @keyframes slideUp {
+        from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+      }
+      
+      .pwa-install-prompt button {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        margin-left: 12px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    
+    <!-- PWA Install Prompt -->
+    <div id="pwa-install-prompt" class="pwa-install-prompt">
+      <span>Install Share Contact App for quick access</span>
+      <button id="pwa-install-btn">Install</button>
+      <button id="pwa-dismiss-btn">Not now</button>
+    </div>
+    
     <script type="text/javascript">
       // Single Page Apps for GitHub Pages
       // MIT License
@@ -40,6 +104,41 @@
           );
         }
       }(window.location))
+      
+      // PWA Installation Prompt
+      let deferredPrompt;
+      const pwaPrompt = document.getElementById('pwa-install-prompt');
+      const installBtn = document.getElementById('pwa-install-btn');
+      const dismissBtn = document.getElementById('pwa-dismiss-btn');
+      
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        pwaPrompt.style.display = 'block';
+      });
+      
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') {
+            console.log('PWA installed successfully');
+          }
+          deferredPrompt = null;
+        }
+        pwaPrompt.style.display = 'none';
+      });
+      
+      dismissBtn.addEventListener('click', () => {
+        pwaPrompt.style.display = 'none';
+      });
+      
+      // Hide prompt after 10 seconds
+      setTimeout(() => {
+        if (pwaPrompt.style.display === 'block') {
+          pwaPrompt.style.display = 'none';
+        }
+      }, 10000);
     </script>
   </body>
 </html> 
